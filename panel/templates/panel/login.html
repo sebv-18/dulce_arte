@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iniciar Sesión | Dulce Arte</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: { 50: '#FAF8F5', 100: '#F5EFEB', 200: '#EFE7E0', 300: '#E4D6CA' },
+            rosep: { 100: '#F8EBED', 200: '#E8C5C8', 300: '#D7A7AC', 500: '#B06871' },
+            choco: { 700: '#5A3620', 800: '#4A2B18', 900: '#3D2314', 950: '#27160C' },
+            goldp: { 200: '#F3E4BA', 300: '#E5CD89', 400: '#D4AF37', 500: '#C5A059' }
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          animation: {
+            'float': 'float 3s ease-in-out infinite',
+            'fade-in': 'fadeIn 0.5s ease-out',
+          },
+          keyframes: {
+            float: { '0%, 100%': { transform: 'translateY(0)' }, '50%': { transform: 'translateY(-6px)' } },
+            fadeIn: { from: { opacity: '0', transform: 'translateY(10px)' }, to: { opacity: '1', transform: 'translateY(0)' } },
+          }
+        }
+      }
+    }
+  </script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    body { background-color: #FAF8F5; font-family: 'Plus Jakarta Sans', sans-serif; }
+    .bg-pattern {
+      background-color: #FAF8F5;
+      background-image: radial-gradient(#E4D6CA 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    .card-glass {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(228, 214, 202, 0.6);
+      box-shadow: 0 20px 50px -10px rgba(61,35,20,0.12), 0 8px 20px -5px rgba(61,35,20,0.06);
+    }
+    .input-field {
+      width: 100%;
+      padding: 0.6rem 1rem 0.6rem 2.75rem;
+      border-radius: 0.875rem;
+      border: 1.5px solid #E4D6CA;
+      font-size: 0.8125rem;
+      color: #3D2314;
+      background: #FAF8F5;
+      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+      outline: none;
+    }
+    .input-field:focus {
+      border-color: #D4AF37;
+      background: white;
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.12);
+    }
+    .input-field::placeholder { color: #A07050; opacity: 0.5; }
+    .btn-primary {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border-radius: 0.875rem;
+      background: linear-gradient(135deg, #3D2314 0%, #5A3620 100%);
+      color: #E5CD89;
+      font-weight: 600;
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border: none;
+      cursor: pointer;
+      transition: all 0.25s;
+      display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+      box-shadow: 0 4px 14px rgba(61,35,20,0.25);
+    }
+    .btn-primary:hover { background: linear-gradient(135deg, #4A2B18 0%, #6B4428 100%); box-shadow: 0 6px 18px rgba(61,35,20,0.35); transform: translateY(-1px); }
+    .btn-primary:active { transform: translateY(0); }
+    .demo-pill {
+      display: inline-flex; align-items: center; gap: 0.3rem;
+      padding: 0.2rem 0.65rem; border-radius: 999px;
+      font-size: 0.7rem; font-weight: 600; cursor: pointer;
+      transition: all 0.2s; border: 1px solid;
+    }
+    .animate-fade-in { animation: fadeIn 0.45s ease-out both; }
+    @keyframes fadeIn { from { opacity:0; transform: translateY(12px) } to { opacity:1; transform: translateY(0) } }
+  </style>
+</head>
+<body class="bg-pattern min-h-screen flex items-center justify-center p-4">
+
+  <!-- Blobs de color de fondo -->
+  <div class="fixed top-0 left-0 w-96 h-96 bg-rosep-100 rounded-full blur-3xl opacity-30 -translate-x-1/2 -translate-y-1/2 pointer-events-none"></div>
+  <div class="fixed bottom-0 right-0 w-80 h-80 bg-goldp-200 rounded-full blur-3xl opacity-25 translate-x-1/3 translate-y-1/3 pointer-events-none"></div>
+
+  <div class="relative max-w-sm w-full animate-fade-in">
+
+    <!-- Card principal -->
+    <div class="card-glass rounded-3xl overflow-hidden">
+
+      <!-- Header de la tarjeta -->
+      <div class="px-8 pt-8 pb-5 text-center border-b border-cream-200">
+        <a href="{% url 'inicio' %}" class="inline-flex flex-col items-center gap-2 group mb-1">
+          <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-choco-950 to-choco-700 flex items-center justify-center shadow-lg group-hover:shadow-xl transition-shadow">
+            <i data-lucide="cake" class="w-7 h-7 text-goldp-400"></i>
+          </div>
+          <span class="font-serif text-2xl font-bold text-choco-950 group-hover:text-choco-800 transition-colors">Dulce Arte</span>
+        </a>
+        <p class="text-xs text-choco-700 font-medium mt-1">Alta Pastelería Artesanal</p>
+        <h1 class="font-serif text-lg font-semibold text-choco-950 mt-3">Acceso al Sistema</h1>
+        <p class="text-xs text-choco-700 mt-0.5">Ingresa tus credenciales para continuar</p>
+      </div>
+
+      <!-- Mensajes de error/éxito -->
+      {% if messages %}
+        <div class="px-7 pt-4 space-y-2">
+          {% for message in messages %}
+            <div class="p-3 text-xs rounded-xl flex items-start gap-2 {% if message.tags == 'error' %}bg-rose-50 text-rose-800 border border-rose-200{% else %}bg-emerald-50 text-emerald-800 border border-emerald-200{% endif %}">
+              <i data-lucide="{% if message.tags == 'error' %}alert-circle{% else %}check-circle{% endif %}" class="w-3.5 h-3.5 mt-0.5 shrink-0"></i>
+              {{ message }}
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+
+      {% if error %}
+        <div class="px-7 pt-4">
+          <div class="p-3 text-xs rounded-xl bg-rose-50 text-rose-800 border border-rose-200 flex items-center gap-2">
+            <i data-lucide="alert-circle" class="w-3.5 h-3.5 shrink-0"></i>
+            {{ error }}
+          </div>
+        </div>
+      {% endif %}
+
+      <!-- Formulario -->
+      <form method="POST" action="{% url 'login' %}" class="px-8 pt-5 pb-7 space-y-4" id="loginForm">
+        {% csrf_token %}
+
+        <!-- Usuario -->
+        <div>
+          <label class="block text-xs font-bold text-choco-900 mb-1.5">Usuario o Correo Electrónico</label>
+          <div class="relative">
+            <i data-lucide="user" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-choco-700 pointer-events-none"></i>
+            <input type="text" name="username" id="loginUsername" required
+              placeholder="tu_usuario o correo@ejemplo.com"
+              class="input-field"
+              autocomplete="username">
+          </div>
+        </div>
+
+        <!-- Contraseña -->
+        <div>
+          <label class="block text-xs font-bold text-choco-900 mb-1.5">Contraseña</label>
+          <div class="relative">
+            <i data-lucide="lock" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-choco-700 pointer-events-none"></i>
+            <input type="password" name="password" id="loginPassword" required
+              placeholder="••••••••"
+              class="input-field pr-10"
+              autocomplete="current-password">
+            <button type="button" onclick="togglePass()" class="absolute right-3 top-1/2 -translate-y-1/2 text-choco-700 hover:text-choco-950 transition-colors" aria-label="Mostrar contraseña">
+              <i data-lucide="eye" class="w-4 h-4" id="eyeIcon"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Credenciales Demo -->
+        <div class="rounded-2xl bg-cream-50 border border-cream-200 p-3">
+          <p class="text-xs text-choco-700 font-semibold mb-2 flex items-center gap-1.5">
+            <i data-lucide="zap" class="w-3.5 h-3.5 text-goldp-500"></i>
+            Acceso rápido (demo):
+          </p>
+          <div class="flex gap-2 flex-wrap">
+            <button type="button" onclick="fillLogin('camilasoto','123456')"
+              class="demo-pill bg-rosep-100 text-rosep-500 border-rosep-200 hover:bg-rosep-200">
+              <i data-lucide="user" class="w-3 h-3"></i>
+              Cliente Demo
+            </button>
+            <button type="button" onclick="fillLogin('admin','123456')"
+              class="demo-pill bg-cream-100 text-choco-900 border-cream-300 hover:bg-cream-200">
+              <i data-lucide="shield" class="w-3 h-3"></i>
+              Admin Chef
+            </button>
+          </div>
+        </div>
+
+        <!-- Botón enviar -->
+        <button type="submit" class="btn-primary mt-1">
+          <i data-lucide="log-in" class="w-4 h-4"></i>
+          <span>Ingresar al Sistema</span>
+        </button>
+
+        <!-- Links de navegación -->
+        <div class="pt-3 text-center border-t border-cream-100 space-y-2">
+          <p class="text-xs text-choco-700">
+            ¿Aún no tienes cuenta?
+            <a href="{% url 'registro' %}" class="font-bold text-rosep-500 hover:text-rosep-300 ml-1 transition-colors">Regístrate aquí</a>
+          </p>
+          <a href="{% url 'inicio' %}" class="text-xs text-choco-700 hover:text-choco-950 flex items-center justify-center gap-1 transition-colors">
+            <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+            Volver a la pastelería
+          </a>
+        </div>
+      </form>
+    </div>
+
+    <!-- Footer discreto -->
+    <p class="text-center text-xs text-choco-700 opacity-60 mt-4">© 2026 Dulce Arte · Alta Pastelería Artesanal</p>
+  </div>
+
+  <script>
+    lucide.createIcons();
+
+    function togglePass() {
+      const inp = document.getElementById('loginPassword');
+      const icon = document.getElementById('eyeIcon');
+      if (inp.type === 'password') {
+        inp.type = 'text';
+        icon.setAttribute('data-lucide', 'eye-off');
+      } else {
+        inp.type = 'password';
+        icon.setAttribute('data-lucide', 'eye');
+      }
+      lucide.createIcons();
+    }
+
+    function fillLogin(user, pass) {
+      document.getElementById('loginUsername').value = user;
+      document.getElementById('loginPassword').value = pass;
+      document.getElementById('loginUsername').focus();
+    }
+  </script>
+</body>
+</html>
